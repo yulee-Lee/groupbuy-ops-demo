@@ -1,251 +1,323 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
 <title>團購營運系統 操作示範</title>
 <style>
-  :root{ --ink:#1b2530; --sub:#5c6875; --line:#dfe3e8; --bg:#f4f5f7; --card:#fff; --main:#0e5a5a; --main-soft:#e4efee; --warn:#a2540a; --warn-soft:#fbefdf; --bad:#a32828; --bad-soft:#f9e6e6; --ok:#1d6b3a; --ok-soft:#e3f1e8; }
+  :root{ --ink:#18222e; --sub:#5a6672; --rule:#cfd6dd; --rule2:#e6eaee; --bg:#edf0f3; --paper:#fff; --navy:#1d3557; --navy2:#2b4a75; --red:#b8322a; --red-bg:#fbeceb; --green:#256b45; --green-bg:#e6f2ea; --amber:#8a5a00; --amber-bg:#fdf3d7; --mark:#fff2a8; }
   *{ box-sizing:border-box; margin:0; padding:0; }
   html{ -webkit-text-size-adjust:100%; }
-  body{ font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--ink); font-size:16px; line-height:1.55; padding-bottom:84px; }
-  header{ position:sticky; top:0; z-index:5; background:var(--main); color:#fff; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
-  header .t{ font-weight:700; font-size:17px; letter-spacing:.5px; }
-  header .tag{ font-size:12px; border:1px solid rgba(255,255,255,.7); padding:2px 8px; white-space:nowrap; }
-  main{ max-width:720px; margin:0 auto; padding:14px 16px 8px; }
-  h2{ font-size:19px; margin:4px 0 2px; }
-  .lead{ color:var(--sub); font-size:14px; margin-bottom:12px; }
-  .role{ display:inline-block; font-size:12px; color:var(--main); background:var(--main-soft); padding:2px 8px; margin-bottom:6px; }
-  .card{ background:var(--card); border:1px solid var(--line); padding:13px 14px; margin-bottom:12px; }
-  .card h3{ font-size:16px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  .row{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line); }
-  .row:first-of-type{ border-top:0; }
-  .row .n{ font-weight:600; }
-  .row .s{ color:var(--sub); font-size:13px; }
-  .num{ font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .st{ font-size:12px; padding:2px 8px; white-space:nowrap; }
-  .st.wait{ background:#eceef1; color:var(--sub); } .st.go{ background:var(--warn-soft); color:var(--warn); } .st.ok{ background:var(--ok-soft); color:var(--ok); } .st.bad{ background:var(--bad-soft); color:var(--bad); }
-  button{ font:inherit; border:1px solid var(--main); background:var(--main); color:#fff; padding:10px 14px; min-height:44px; cursor:pointer; }
-  button.ghost{ background:#fff; color:var(--main); }
-  button.sm{ padding:6px 10px; min-height:36px; font-size:14px; }
-  button:disabled{ background:#c9ced4; border-color:#c9ced4; color:#fff; cursor:default; }
-  .btns{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-  input[type=number]{ font:inherit; width:64px; padding:7px 6px; border:1px solid #b8c0c8; text-align:right; min-height:40px; }
-  .inl{ display:flex; align-items:center; gap:6px; font-size:14px; color:var(--sub); }
-  .seg{ display:flex; border:1px solid var(--main); margin-bottom:12px; }
-  .seg button{ flex:1; background:#fff; color:var(--main); border:0; border-left:1px solid var(--main); min-height:40px; padding:6px 4px; font-size:14px; }
-  .seg button:first-child{ border-left:0; }
-  .seg button.on{ background:var(--main); color:#fff; }
-  .sum{ display:flex; gap:10px; margin-bottom:12px; }
-  .sum div{ flex:1; background:var(--card); border:1px solid var(--line); padding:10px 12px; }
-  .sum .k{ font-size:12px; color:var(--sub); } .sum .v{ font-size:18px; font-weight:700; }
-  .hint{ font-size:13px; color:var(--sub); margin-top:8px; }
-  .note{ background:var(--main-soft); border-left:4px solid var(--main); padding:9px 12px; font-size:14px; margin-bottom:12px; }
-  table{ width:100%; border-collapse:collapse; font-size:14px; }
-  th,td{ padding:7px 6px; border-top:1px solid var(--line); text-align:right; }
-  th:first-child,td:first-child{ text-align:left; }
-  th{ color:var(--sub); font-weight:500; font-size:12px; border-top:0; }
-  .pos{ color:var(--warn); font-weight:700; } .neg{ color:var(--bad); font-weight:700; }
-  .tl{ border-left:2px solid var(--line); margin-left:6px; padding-left:14px; }
-  .tl .e{ position:relative; padding:0 0 14px; }
-  .tl .e:before{ content:""; position:absolute; left:-20px; top:7px; width:10px; height:10px; background:var(--main); }
-  .tl .tm{ font-size:12px; color:var(--sub); } .tl .who{ font-size:12px; color:var(--main); margin-left:6px; }
-  nav{ position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--line); display:flex; z-index:6; padding-bottom:env(safe-area-inset-bottom); }
-  nav button{ flex:1; background:#fff; color:var(--sub); border:0; border-top:3px solid transparent; min-height:58px; padding:6px 2px; font-size:13px; }
-  nav button b{ display:block; font-size:11px; font-weight:400; color:#98a1ab; }
-  nav button.on{ color:var(--main); border-top-color:var(--main); font-weight:700; }
-  .foot{ text-align:center; font-size:12px; color:#98a1ab; padding:6px 0 4px; }
-  .foot a{ color:var(--sub); }
+  body{ font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.5; }
+  button,select,input{ font:inherit; color:inherit; }
+  :focus-visible{ outline:3px solid #f0a500; outline-offset:1px; }
+  .top{ background:var(--navy); color:#fff; padding:9px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .top .name{ font-weight:700; font-size:16px; letter-spacing:1px; }
+  .top .meta{ font-size:12px; text-align:right; line-height:1.35; opacity:.92; }
+  .top .demo{ display:inline-block; background:#fff; color:var(--navy); font-weight:700; padding:0 6px; margin-left:6px; }
+  .flow{ position:sticky; top:0; z-index:9; background:var(--paper); border-bottom:2px solid var(--navy); display:grid; grid-template-columns:repeat(4,1fr); }
+  .flow button{ background:none; border:0; border-right:1px solid var(--rule2); border-bottom:1px solid var(--rule2); padding:5px 6px 4px; text-align:left; cursor:pointer; min-height:44px; min-width:0; }
+  .flow .no{ display:block; font-size:11px; color:var(--sub); }
+  .flow .nm{ display:block; font-size:13.5px; font-weight:600; white-space:nowrap; }
+  @media (min-width:760px){ .flow{ grid-template-columns:repeat(8,1fr); } .flow button{ padding:7px 10px 6px; } }
+  .flow button.on{ background:var(--navy); color:#fff; } .flow button.on .no{ color:#c9d6ea; }
+  .flow button.done .no{ color:var(--green); font-weight:700; }
+  main{ max-width:980px; margin:0 auto; padding:12px 12px 40px; }
+  .doc{ background:var(--paper); border:1px solid var(--rule); margin-bottom:12px; }
+  .doc-h{ padding:10px 12px 8px; border-bottom:1px solid var(--rule); display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .doc-h h1{ font-size:18px; letter-spacing:1px; }
+  .doc-h .who{ font-size:12px; color:var(--sub); margin-top:2px; }
+  .doc-h .idx{ font-size:12px; color:var(--sub); text-align:right; white-space:nowrap; line-height:1.45; }
+  .what{ background:#f6f8fa; border-bottom:1px solid var(--rule2); padding:7px 12px; font-size:13px; color:#34414e; }
+  .pad{ padding:10px 12px; }
+  .sec{ font-size:13px; font-weight:700; color:var(--navy); padding:8px 12px 5px; border-top:1px solid var(--rule); background:#f6f8fa; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .scroll{ overflow-x:auto; }
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  th{ font-size:12px; font-weight:600; color:var(--sub); background:#f6f8fa; border-bottom:1px solid var(--rule); padding:6px 8px; text-align:right; white-space:nowrap; }
+  td{ border-bottom:1px solid var(--rule2); padding:7px 8px; text-align:right; vertical-align:middle; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  th.l,td.l{ text-align:left; } td.w{ white-space:normal; min-width:118px; }
+  td small{ display:block; color:var(--sub); font-size:11.5px; font-weight:400; }
+  td,th{ padding-left:6px; padding-right:6px; }
+  tr.diff td{ background:var(--red-bg); } tr.tot td{ font-weight:700; border-top:2px solid var(--ink); border-bottom:0; background:#f6f8fa; }
+  table.tight th,table.tight td{ padding-left:4px; padding-right:4px; } table.tight .tag{ font-size:11.5px; padding:1px 4px; } table.tight .more{ padding:4px 0; }
+  table.tight td:first-child,table.tight th:first-child{ padding-left:12px; }
+  .mk{ background:var(--mark); padding:0 4px; font-weight:700; }
+  .tag{ display:inline-block; font-size:12px; padding:1px 7px; border:1px solid; white-space:nowrap; }
+  .t-wait{ color:var(--sub); border-color:#b9c2cb; } .t-go{ color:var(--amber); border-color:#d9b45a; background:var(--amber-bg); } .t-ok{ color:var(--green); border-color:#8fc1a3; background:var(--green-bg); } .t-bad{ color:var(--red); border-color:#dba19c; background:var(--red-bg); }
+  .neg{ color:var(--red); font-weight:700; } .pos{ color:var(--amber); font-weight:700; }
+  .btn{ background:var(--navy); color:#fff; border:1px solid var(--navy); padding:9px 14px; min-height:42px; cursor:pointer; font-weight:600; }
+  .btn.sm{ padding:5px 10px; min-height:34px; font-size:13px; font-weight:500; }
+  .btn.line{ background:#fff; color:var(--navy); }
+  .btn.red{ background:#fff; color:var(--red); border-color:var(--red); }
+  .btn:disabled{ background:#c5ccd3; border-color:#c5ccd3; color:#fff; cursor:default; }
+  .bar{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:10px 12px; border-top:1px solid var(--rule); }
+  .bar .sp{ flex:1; }
+  input.q{ width:46px; min-height:36px; padding:4px 5px; border:1px solid #9aa6b2; text-align:right; background:#fff; }
+  select.sel{ min-height:40px; padding:6px 8px; border:1px solid #9aa6b2; background:#fff; max-width:100%; }
+  .kv{ display:grid; grid-template-columns:repeat(auto-fit,minmax(132px,1fr)); border-top:1px solid var(--rule); }
+  .kv div{ padding:8px 12px; border-right:1px solid var(--rule2); border-bottom:1px solid var(--rule2); }
+  .kv .k{ font-size:12px; color:var(--sub); } .kv .v{ font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .stamp{ display:inline-block; border:2px solid var(--red); color:var(--red); font-weight:700; font-size:13px; padding:1px 8px; letter-spacing:2px; transform:rotate(-4deg); white-space:nowrap; }
+  .stamp.g{ border-color:var(--green); color:var(--green); }
+  .task{ border-top:1px solid var(--rule2); }
+  .task-h{ display:flex; align-items:center; gap:8px; padding:8px 12px; }
+  .task-h .st{ flex:1; min-width:0; } .task-h .st b{ font-size:15px; } .task-h .st small{ display:block; color:var(--sub); font-size:12px; }
+  .task .more{ background:none; border:0; color:var(--navy2); text-decoration:underline; cursor:pointer; font-size:13px; padding:6px 2px; min-height:34px; }
+  .pick{ background:#fafbfc; border-top:1px dashed var(--rule); }
+  .empty{ padding:16px 12px; color:var(--sub); }
+  .photo{ display:inline-block; width:44px; height:34px; border:1px solid #9aa6b2; background:repeating-linear-gradient(45deg,#eef1f4,#eef1f4 4px,#dde3e9 4px,#dde3e9 8px); vertical-align:middle; margin-right:6px; }
+  .log td{ white-space:normal; } .log td.t{ white-space:nowrap; color:var(--sub); }
+  .foot{ text-align:center; font-size:12px; color:var(--sub); padding:4px 0 0; }
+  .foot button{ background:none; border:0; text-decoration:underline; color:var(--navy2); cursor:pointer; padding:8px; }
+  @media (min-width:760px){ body{ font-size:15.5px; } table{ font-size:14px; } }
 </style>
 </head>
 <body>
-<header><div class="t">團購營運系統</div><div class="tag">示範資料</div></header>
+<div class="top"><div class="name">團購營運系統</div><div class="meta"><span id="today"></span><span class="demo">示範資料</span><br><span id="role"></span></div></div>
+<nav class="flow" id="flow" aria-label="作業流程"></nav>
 <main id="view"></main>
-<div class="foot">本頁為操作示範，以 3 家門市、4 個品項為例，品項、門市與金額皆為示範資料　<a href="#" data-act="reset">重新開始</a></div>
-<nav id="nav"></nav>
+<div class="foot">本頁為操作示範，門市、品項、金額與人名皆為示範資料<button data-act="reset">全部重來</button></div>
 <script>
 (function(){
-  var TABS=[["in","入庫","倉儲"],["out","出貨","倉儲／司機"],["store","門市回報","門市"],["acct","請款對帳","會計"],["log","歷程","全部"]];
-  var P=[{id:"p1",name:"草莓大福禮盒",unit:"盒",per:6,cost:150,price:180,boxes:6},
-         {id:"p2",name:"冷凍手工水餃",unit:"包",per:12,cost:90,price:115,boxes:6},
-         {id:"p3",name:"原味手工蛋捲",unit:"罐",per:8,cost:120,price:150,boxes:4},
-         {id:"p4",name:"蜂蜜檸檬飲",unit:"瓶",per:24,cost:25,price:35,boxes:4}];
-  var S=[{id:"a",name:"中正店"},{id:"b",name:"文化店"},{id:"c",name:"站前店"}];
-  var ORD={a:{p1:18,p2:24,p3:12,p4:30},b:{p1:12,p2:30,p3:12,p4:42},c:{p1:6,p2:18,p3:8,p4:24}};
-  var PRE={a:{p1:20},b:{p1:10},c:{}}, PREBAD={c:{p2:1}};
+  var IT=[["A01","草莓大福禮盒","盒",6,150,180],["A02","北海道生乳捲","條",8,210,250],["A03","原味手工蛋捲","罐",8,120,150],["A04","芋泥鮮奶吐司","條",10,85,105],["A05","古早味雞蛋糕","盒",12,70,89],
+   ["B01","冷凍手工水餃","包",12,90,115],["B02","舒肥雞胸肉","包",20,42,55],["B03","鹽烤鯖魚片","包",20,48,62],["B04","蔥抓餅 5 入","包",24,38,50],["B05","冷凍花椰菜米","包",16,55,72],["B06","起司豬排","盒",12,110,139],
+   ["C01","蜂蜜檸檬飲","瓶",24,25,35],["C02","無糖豆漿 1L","瓶",12,32,42],["C03","冷萃咖啡","瓶",24,28,39],["C04","柳橙汁 1L","瓶",12,58,75],
+   ["D01","愛文芒果乾","包",20,95,125],["D02","綜合堅果","罐",12,180,229],["D03","海苔脆片","包",30,30,42],["D04","黑糖薑茶塊","盒",16,88,115],
+   ["E01","洗衣膠囊 30 入","袋",8,165,209],["E02","抽取式衛生紙 10 包","串",6,140,175],["E03","廚房紙巾 6 捲","串",8,98,125],["E04","洗碗精補充包","包",12,45,59],["E05","濕紙巾 80 抽","包",24,22,30]]
+   .map(function(a){ return {code:a[0],name:a[1],unit:a[2],per:a[3],cost:a[4],price:a[5]}; });
+  var SN=["中正店","文化店","站前店","民生店","光復店","中山店","大同店","信義店","仁愛店","和平店","東門店","西門店","南門店","北門店","忠孝店","復興店","建國店","成功店","自強店","新生店"];
+  var ST=SN.map(function(n,i){ return {name:n,code:"S"+(i<9?"0":"")+(i+1),route:i<10?0:1}; });
+  var RT=[{name:"北線",driver:"司機 阿德",car:"3.5 噸冷藏車"},{name:"南線",driver:"司機 志明",car:"3.5 噸冷藏車"}];
+  var NI=IT.length, NS=ST.length, ORD=[], i, j;
+  var seed=20261;function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed>>8; }
+  for(i=0;i<NS;i++){ ORD[i]=[]; for(j=0;j<NI;j++){ var h=rnd()%10; ORD[i][j]=h<3?0:(1+rnd()%4)*Math.ceil(IT[j].per/6)+rnd()%3; } }
+  ORD[0][0]=18; ORD[1][0]=12; ORD[2][5]=24;
+  for(j=0;j<NI;j++){ var t=0; for(i=0;i<NS;i++) t+=ORD[i][j]; var r=(IT[j].per-t%IT[j].per)%IT[j].per; ORD[(j%17)+3][j]+=r; }
+  var BOX=IT.map(function(p,j){ var t=0; for(var i=0;i<NS;i++) t+=ORD[i][j]; return t/p.per; });
+  var FEAT={0:{got:{0:20},bad:{}},1:{got:{0:10},bad:{}},2:{got:{},bad:{5:1}}};
+  var STEPS=["入庫點收","出貨任務","配送","門市清點","多寡比對","瑕疵處理","請款對帳","歷程"];
+  var ROLE=["倉儲 小林","倉儲 小林","司機","門市人員","後台 管理者","後台 管理者","會計 小芳","全部人員"];
+  var TS=["待領取","備貨中","已備貨","配送中","已送達"], TC=["t-wait","t-go","t-go","t-go","t-ok"];
+  var now=new Date(), ymd=""+now.getFullYear()+("0"+(now.getMonth()+1)).slice(-2)+("0"+now.getDate()).slice(-2);
   var st;
   function init(){
-    st={tab:"in",sub:"count",store:"a",inb:{},inDone:false,task:{a:0,b:0,c:0},rep:{},transfers:[],defects:[],paid:{a:0,b:0,c:0},extra:[],logs:[],clock:8*60+40};
-    P.forEach(function(p){ st.inb[p.id]={box:p.boxes,loose:0}; });
-    st.inb.p3.box=3; st.inb.p3.loose=6;
-    log("系統","總部到貨通知已建立，共 4 個品項、20 箱");
+    st={step:0,inb:[],inDone:false,task:[],open:{},store:0,rep:{},transfers:{},defects:[],adj:{},bank:false,paid:{},only:false,billOpen:-1,logs:[],logF:"全部",clock:8*60+32,showAll:false};
+    for(var j=0;j<NI;j++) st.inb[j]={box:BOX[j],loose:0};
+    st.inb[2]={box:BOX[2]-1,loose:IT[2].per-2}; st.inb[8]={box:BOX[8]-1,loose:IT[8].per-3};
+    for(var i=0;i<NS;i++) st.task[i]=0;
+    log("帳務","系統","總部請款單 HQ-"+ymd+"-01 匯入，"+NI+" 個品項、"+sum(BOX)+" 箱，金額 "+money(billTotal()));
   }
   function $(q){ return document.querySelector(q); }
-  function money(n){ return "NT$ "+Math.round(n).toLocaleString("en-US"); }
-  function pOf(id){ return P.filter(function(p){return p.id===id;})[0]; }
-  function sOf(id){ return S.filter(function(s){return s.id===id;})[0]; }
-  function pack(p,q){ var b=Math.floor(q/p.per), r=q%p.per; return (b? b+" 箱":"")+(b&&r?"又 ":"")+(r? r+" "+p.unit:"")||("0 "+p.unit); }
-  function log(who,text){ st.clock+=7+Math.floor(Math.random()*9); var h=Math.floor(st.clock/60), m=st.clock%60; st.logs.unshift({t:(h<10?"0":"")+h+":"+(m<10?"0":"")+m,who:who,text:text}); }
-  function inQty(p){ var v=st.inb[p.id]; return v.box*p.per+v.loose; }
-  function diffText(){ var a=[]; P.forEach(function(p){ var x=inQty(p)-p.boxes*p.per; if(x!==0) a.push(p.name+(x>0?"多 ":"少 ")+Math.abs(x)+" "+p.unit); }); return a.join("、"); }
-  function storeDue(sid){ var t=0; P.forEach(function(p){ t+=ORD[sid][p.id]*p.price; }); return t; }
-  function storeAdj(sid){ var t=0; st.extra.forEach(function(x){ if(x.store===sid) t+=x.amt; }); return t; }
-  var TS=["待領取","備貨中","已備貨","配送中","已送達"], TB=["領取任務","備貨完成","司機出車","確認送達"], TC=["wait","go","go","go","ok"];
+  function sum(a){ var t=0; a.forEach(function(x){ t+=x; }); return t; }
+  function nf(n){ return Math.round(n).toLocaleString("en-US"); }
+  function money(n){ return "NT$ "+nf(n); }
+  function pack(p,q){ var b=Math.floor(q/p.per), r=q%p.per; if(!q) return "0"; return (b?b+" 箱":"")+(b&&r?" ":"")+(r?r+" "+p.unit:""); }
+  function log(cat,who,text){ st.clock+=2+((st.logs.length*7)%6); var h=Math.floor(st.clock/60)%24, m=st.clock%60; st.logs.unshift({t:("0"+h).slice(-2)+":"+("0"+m).slice(-2),cat:cat,who:who,text:text}); }
+  function inQty(j){ return st.inb[j].box*IT[j].per+st.inb[j].loose; }
+  function billTotal(){ var t=0; IT.forEach(function(p,j){ t+=BOX[j]*p.per*p.cost; }); return t; }
+  function inTotal(){ var t=0; IT.forEach(function(p,j){ t+=inQty(j)*p.cost; }); return t; }
+  function due(i){ var t=0; IT.forEach(function(p,j){ t+=ORD[i][j]*p.price; }); return t; }
+  function need(i){ return due(i)+(st.adj[i]||0); }
+  function lines(i){ var n=0; ORD[i].forEach(function(q){ if(q) n++; }); return n; }
+  function boxes(i){ var b=0,l=0; IT.forEach(function(p,j){ b+=Math.floor(ORD[i][j]/p.per); if(ORD[i][j]%p.per) l++; }); return b?b+" 箱"+(l?"＋散裝 "+l+" 項":""):"散裝 "+l+" 項"; }
+  function repCount(){ return Object.keys(st.rep).length; }
+  function stepDone(k){
+    if(k===0) return st.inDone; if(k===1) return st.inDone&&st.task.every(function(x){return x>=2;}); if(k===2) return st.task.every(function(x){return x===4;});
+    if(k===3) return repCount()===NS; if(k===4){ var s=suggest(); return repCount()===NS&&s.every(function(g){return st.transfers[g.key];}); }
+    if(k===5) return st.defects.length>0&&st.defects.every(function(d){return d.done;}); if(k===6) return st.bank; return false;
+  }
+  function head(title,idx){ return '<div class="doc-h"><div><h1>'+title+'</h1><div class="who">操作身分：'+ROLE[st.step]+'</div></div><div class="idx">'+idx+'</div></div>'; }
+  function next(label,k){ return '<div class="bar"><span class="sp"></span><button class="btn" data-go="'+k+'">'+label+'</button></div>'; }
+  function locked(msg,k){ return '<div class="empty">'+msg+'</div>'+next("回到「"+STEPS[k]+"」",k); }
 
-  function vIn(){
-    var h='<span class="role">倉儲人員</span><h2>今日到貨入庫</h2><p class="lead">照箱點收，系統自動換算成個數；有散裝或短少直接填。</p>';
-    var pay=0;
-    h+='<div class="card">';
-    P.forEach(function(p){
-      var v=st.inb[p.id], q=inQty(p), exp=p.boxes*p.per, d=q-exp; pay+=q*p.cost;
-      h+='<div class="row"><div><div class="n">'+p.name+'</div><div class="s">1 箱 '+p.per+' '+p.unit+'　應到 '+p.boxes+' 箱（'+exp+' '+p.unit+'）</div>'+
-         '<div class="s">實到 <b class="num">'+q+' '+p.unit+'</b> '+(d===0?'<span class="st ok">相符</span>':'<span class="st bad">'+(d>0?"多 ":"少 ")+Math.abs(d)+' '+p.unit+'</span>')+'</div></div>'+
-         '<div>'+(st.inDone?'<span class="num">'+pack(p,q)+'</span>':
-         '<div class="inl"><input type="number" inputmode="numeric" min="0" value="'+v.box+'" data-in="'+p.id+'" data-k="box" aria-label="'+p.name+' 箱數">箱</div>'+
-         '<div class="inl" style="margin-top:6px"><input type="number" inputmode="numeric" min="0" value="'+v.loose+'" data-in="'+p.id+'" data-k="loose" aria-label="'+p.name+' 散裝數">'+p.unit+'</div>')+'</div></div>';
+  function v0(){
+    var h='<div class="doc">'+head("入庫點收單","單號 RK-"+ymd+"-01<br>對應請款單 HQ-"+ymd+"-01")+'<div class="what">總部到貨後照箱點收。填箱數與散裝數，系統自動換算成最小單位；跟請款單不符的整列標紅。</div><div class="scroll"><table><tr><th class="l">品項／應到</th><th>實到 箱＋散</th><th>換算／差異</th></tr>';
+    var nd=0;
+    IT.forEach(function(p,j){
+      var q=inQty(j), exp=BOX[j]*p.per, d=q-exp; if(d) nd++;
+      h+='<tr class="'+(d?"diff":"")+'"><td class="l w">'+p.name+'<small>'+p.code+'　1 箱 '+p.per+' '+p.unit+'</small><small>應到 '+BOX[j]+' 箱＝'+exp+' '+p.unit+'</small></td><td>'+
+        (st.inDone?st.inb[j].box+' 箱'+(st.inb[j].loose?'＋'+st.inb[j].loose:''):'<input class="q" type="number" inputmode="numeric" min="0" value="'+st.inb[j].box+'" data-in="'+j+'" data-k="box" aria-label="'+p.name+' 實到箱數"> ＋ <input class="q" type="number" inputmode="numeric" min="0" value="'+st.inb[j].loose+'" data-in="'+j+'" data-k="loose" aria-label="'+p.name+' 散裝數">')+
+        '</td><td><span class="mk">'+q+' '+p.unit+'</span><small>'+(d?'<span class="neg">'+(d>0?"多 ":"少 ")+Math.abs(d)+' '+p.unit+'</span>':'相符')+'</small></td></tr>';
     });
-    h+='</div>';
-    if(!st.inDone){
-      var df0=diffText(); if(df0) h+='<div class="note">這批'+df0+'，系統會照實到數量計算應付，差異同時留紀錄。</div>';
-      h+='<button data-act="inDone" style="width:100%">完成入庫</button><p class="hint">按下後，會自動產生對總部的應付與對各門市的應收。</p>';
-    }else{
-      var rec=0; S.forEach(function(s){ rec+=storeDue(s.id); });
-      h+='<div class="sum"><div><div class="k">應付總部（自動產生）</div><div class="v num">'+money(pay)+'</div></div><div><div class="k">應收門市（自動產生）</div><div class="v num">'+money(rec)+'</div></div></div>';
-      h+='<div class="note">入庫完成。3 張出貨任務已經建立，可以到「出貨」領取。</div><button data-go="out" style="width:100%">前往出貨任務</button>';
+    h+='<tr class="tot"><td class="l">合計 '+NI+' 項　應到 '+sum(BOX)+' 箱</td><td>實到 '+sum(st.inb.map(function(x){return x.box;}))+' 箱'+(sum(st.inb.map(function(x){return x.loose;}))?'＋散裝':'')+'</td><td>'+(nd?nd+' 項不符':'全部相符')+'</td></tr></table></div>';
+    if(!st.inDone) h+='<div class="bar"><span>點收完成後，自動產生應付、應收與 '+NS+' 張出貨任務</span><span class="sp"></span><button class="btn" data-act="inDone">完成入庫</button></div></div>';
+    else{
+      h+='<div class="bar"><span class="stamp">已點收</span><span class="sp"></span><span style="font-size:13px;color:var(--sub)">'+ROLE[0]+' 完成</span></div>';
+      h+='<div class="sec">入庫後自動產生</div><div class="kv"><div><div class="k">應付總部（依實到數量）</div><div class="v">'+money(inTotal())+'</div></div><div><div class="k">應收門市（'+NS+' 家合計）</div><div class="v">'+money(sum(ST.map(function(s,i){return due(i);})))+'</div></div><div><div class="k">出貨任務</div><div class="v">'+NS+' 張</div></div><div><div class="k">與總部請款單差異</div><div class="v '+(billTotal()-inTotal()?"neg":"")+'">'+money(billTotal()-inTotal())+'</div></div></div></div>'+next("下一步：出貨任務",1);
     }
     return h;
   }
-  function vOut(){
-    var h='<span class="role">倉儲人員／司機</span><h2>出貨任務</h2><p class="lead">一家門市一張任務，數量已換算成箱數，照著備貨就好。</p>';
-    if(!st.inDone) return h+'<div class="note">今日到貨還沒完成入庫，任務會在入庫後自動建立。</div><button data-go="in" style="width:100%">先去入庫</button>';
-    S.forEach(function(s){
-      var t=st.task[s.id];
-      h+='<div class="card"><h3>'+s.name+'<span class="st '+TC[t]+'">'+TS[t]+'</span></h3>';
-      P.forEach(function(p){ var q=ORD[s.id][p.id]; h+='<div class="row"><div><div class="n">'+p.name+'</div><div class="s">'+q+' '+p.unit+'</div></div><div class="num n">'+pack(p,q)+'</div></div>'; });
-      h+=(t<4?'<div class="btns"><button data-act="task" data-s="'+s.id+'">'+TB[t]+'</button></div>':'<p class="hint">已送達，等門市清點回報。</p>')+'</div>';
-    });
-    return h;
+  function pickTable(i){
+    var h='<div class="pick scroll"><table><tr><th class="l">品項</th><th>訂購量</th><th>備貨（已換算）</th></tr>';
+    IT.forEach(function(p,j){ var q=ORD[i][j]; if(q) h+='<tr><td class="l w">'+p.name+'<small>'+p.code+'　1 箱 '+p.per+' '+p.unit+'</small></td><td>'+q+' '+p.unit+'</td><td><span class="mk">'+pack(p,q)+'</span></td></tr>'; });
+    return h+'</table></div>';
   }
-  function vStore(){
-    var h='<div class="seg">'+[["count","門市清點"],["diff","多寡比對"],["bad","瑕疵處理"]].map(function(x){return '<button data-sub="'+x[0]+'" class="'+(st.sub===x[0]?"on":"")+'">'+x[1]+'</button>';}).join("")+'</div>';
-    if(st.sub==="count"){
-      h+='<span class="role">門市人員</span><h2>到貨清點回報</h2><p class="lead">收到貨後逐項填實收數量，有瑕疵一併回報，不用再到群組貼訊息。</p>';
-      h+='<div class="seg">'+S.map(function(s){return '<button data-store="'+s.id+'" class="'+(st.store===s.id?"on":"")+'">'+s.name+(st.rep[s.id]?"（已回報）":"")+'</button>';}).join("")+'</div>';
-      var sid=st.store, r=st.rep[sid];
-      h+='<div class="card">';
-      P.forEach(function(p){
-        var q=ORD[sid][p.id], got=r?r.got[p.id]:(PRE[sid][p.id]!=null?PRE[sid][p.id]:q), bad=r?r.bad[p.id]:((PREBAD[sid]||{})[p.id]||0);
-        h+='<div class="row"><div><div class="n">'+p.name+'</div><div class="s">應收 '+q+' '+p.unit+'</div></div><div>'+(r?
-          '<span class="num">實收 '+got+(bad?'　瑕疵 '+bad:'')+'</span>':
-          '<div class="inl">實收<input type="number" inputmode="numeric" min="0" value="'+got+'" id="g_'+p.id+'" aria-label="'+p.name+' 實收"></div><div class="inl" style="margin-top:6px">瑕疵<input type="number" inputmode="numeric" min="0" value="'+bad+'" id="b_'+p.id+'" aria-label="'+p.name+' 瑕疵"></div>')+'</div></div>';
+  function v1(){
+    var h='<div class="doc">'+head("出貨任務","出貨日 "+ymd+"<br>共 "+NS+" 張");
+    if(!st.inDone) return h+locked("入庫點收還沒完成，出貨任務會在完成入庫後自動建立。",0)+'</div>';
+    h+='<div class="what">一家門市一張任務。倉儲人員領取後照「備貨」欄拿貨，數量已經換算成幾箱又幾個，不用自己算。</div>';
+    RT.forEach(function(rt,r){
+      var ids=[]; ST.forEach(function(s,i){ if(s.route===r) ids.push(i); });
+      var w=ids.filter(function(i){return st.task[i]===0;}).length, g=ids.filter(function(i){return st.task[i]===1;}).length;
+      h+='<div class="sec"><span>'+rt.name+'　'+ids.length+' 家　'+rt.driver+'</span><span>'+(w?'<button class="btn sm" data-act="takeAll" data-r="'+r+'">領取本線全部（'+w+'）</button>':g?'<button class="btn sm" data-act="readyAll" data-r="'+r+'">本線全部備貨完成（'+g+'）</button>':'<span class="tag t-ok">本線已備貨</span>')+'</span></div>';
+      ids.forEach(function(i){
+        var t=st.task[i], s=ST[i];
+        h+='<div class="task"><div class="task-h"><div class="st"><b>'+s.name+'</b> <span class="tag '+TC[t]+'">'+TS[t]+'</span><small>任務 CH-'+ymd.slice(4)+'-'+s.code+'　'+lines(i)+' 項　'+boxes(i)+'</small></div>'+
+          '<button class="more" data-act="open" data-i="'+i+'">'+(st.open[i]?"收合":"備貨明細")+'</button>'+(t===0?'<button class="btn sm" data-act="take" data-i="'+i+'">領取</button>':t===1?'<button class="btn sm" data-act="ready" data-i="'+i+'">備貨完成</button>':'')+'</div>'+(st.open[i]?pickTable(i):'')+'</div>';
       });
-      h+='</div>'+(r?'<div class="note">'+sOf(sid).name+' 已回報。全部門市回報後到「多寡比對」看結果。</div>':'<button data-act="report" style="width:100%">送出回報</button>');
-    }else if(st.sub==="diff"){
-      h+='<span class="role">總部後台</span><h2>門市多寡比對</h2><p class="lead">團購數量訂剛好，哪一家多、哪一家少，系統自動對出來。</p>';
-      var n=Object.keys(st.rep).length;
-      if(!n) return h+'<div class="note">還沒有門市回報。先到「門市清點」送出回報。</div>';
-      h+='<div class="card"><table><tr><th>品項</th>'+S.map(function(s){return '<th>'+s.name+'</th>';}).join("")+'</tr>';
-      var sug=[];
-      P.forEach(function(p){
-        var over=[],less=[];
-        h+='<tr><td>'+p.name+'</td>'+S.map(function(s){ var r=st.rep[s.id]; if(!r) return '<td>未回報</td>'; var d=r.got[p.id]-ORD[s.id][p.id];
-          if(d>0) over.push([s.id,d]); if(d<0) less.push([s.id,-d]);
-          return '<td class="'+(d>0?"pos":d<0?"neg":"")+'">'+(d>0?"多 "+d:d<0?"少 "+(-d):"相符")+'</td>'; }).join("")+'</tr>';
-        over.forEach(function(o){ less.forEach(function(l){ sug.push({p:p.id,from:o[0],to:l[0],q:Math.min(o[1],l[1])}); }); });
-      });
+    });
+    return h+'</div>'+(stepDone(1)?next("下一步：配送",2):'');
+  }
+  function v2(){
+    var h='<div class="doc">'+head("配送","配送日 "+ymd+"<br>2 條路線");
+    if(!st.inDone) return h+locked("還沒有可配送的任務。",0)+'</div>';
+    h+='<div class="what">司機用手機操作。出車、每一家送達各按一次，時間自動記錄，後台隨時看得到車到哪裡。</div>';
+    RT.forEach(function(rt,r){
+      var ids=[]; ST.forEach(function(s,i){ if(s.route===r) ids.push(i); });
+      var rd=ids.filter(function(i){return st.task[i]===2;}).length, on=ids.filter(function(i){return st.task[i]===3;}).length, ok=ids.filter(function(i){return st.task[i]===4;}).length;
+      h+='<div class="sec"><span>'+rt.name+'　'+rt.driver+'　'+rt.car+'</span><span>已送達 '+ok+'／'+ids.length+'</span></div>';
+      if(rd+on+ok===0){ h+='<div class="empty">本線還沒備貨完成。</div>'; return; }
+      h+='<div class="bar" style="border-top:0">'+(rd?'<button class="btn" data-act="depart" data-r="'+r+'">出車（'+rd+' 家已備貨）</button>':'')+(on?'<button class="btn line" data-act="arriveAll" data-r="'+r+'">本線全部送達（'+on+'）</button>':'')+(!rd&&!on?'<span class="stamp g">全線送達</span>':'')+'</div><div class="scroll"><table><tr><th class="l">站序</th><th class="l">門市</th><th>件數</th><th>狀態</th><th></th></tr>';
+      ids.forEach(function(i,n){ var t=st.task[i];
+        h+='<tr><td class="l">'+(n+1)+'</td><td class="l">'+ST[i].name+'</td><td>'+boxes(i)+'</td><td><span class="tag '+TC[t]+'">'+TS[t]+'</span></td><td>'+(t===3?'<button class="btn sm" data-act="arrive" data-i="'+i+'">送達</button>':'')+'</td></tr>'; });
       h+='</table></div>';
-      sug.forEach(function(g){
-        var key=g.p+g.from+g.to, done=st.transfers.indexOf(key)>=0, p=pOf(g.p);
-        h+='<div class="card"><h3>調撥建議<span class="st '+(done?"ok":"go")+'">'+(done?"已建立":"待處理")+'</span></h3><p>'+sOf(g.from).name+' 多收 '+p.name+' '+g.q+' '+p.unit+'，'+sOf(g.to).name+' 剛好少 '+g.q+' '+p.unit+'。</p>'+
-           (done?'<p class="hint">已通知兩家門市，帳務不受影響。</p>':'<div class="btns"><button data-act="transfer" data-k="'+key+'" data-p="'+g.p+'" data-f="'+g.from+'" data-t="'+g.to+'" data-q="'+g.q+'">由 '+sOf(g.from).name+' 補給 '+sOf(g.to).name+'</button></div>')+'</div>';
-      });
-      if(!sug.length) h+='<div class="note">'+(n<S.length?"目前回報的門市沒有可互補的多寡，其他門市回報後會再比對。":"所有門市數量都相符。")+'</div>';
-    }else{
-      h+='<span class="role">總部後台</span><h2>瑕疵處理</h2><p class="lead">門市回報的瑕疵集中在這裡，選補貨或退款，後續自動接上。</p>';
-      if(!st.defects.length) return h+'<div class="note">目前沒有瑕疵回報。示範資料裡站前店有 1 包水餃破損，先到「門市清點」選站前店送出回報。</div>';
-      st.defects.forEach(function(d,i){
-        var p=pOf(d.p);
-        h+='<div class="card"><h3>'+sOf(d.store).name+'　'+p.name+'<span class="st '+(d.done?"ok":"bad")+'">'+(d.done?(d.done==="re"?"已排補貨":"已退款"):"待處理")+'</span></h3><p>瑕疵 '+d.q+' '+p.unit+'（外包裝破損）</p>'+
-          (d.done?'<p class="hint">'+(d.done==="re"?"已建立補貨出貨任務，隨下一趟配送。":"該門市應收已扣除 "+money(d.q*p.price)+"，對帳金額同步更新。")+'</p>':
-          '<div class="btns"><button data-act="defect" data-i="'+i+'" data-m="re">補貨</button><button class="ghost" data-act="defect" data-i="'+i+'" data-m="rf">退款</button></div>')+'</div>';
-      });
-    }
-    return h;
-  }
-  function vAcct(){
-    var h='<span class="role">會計</span><h2>請款對帳</h2><p class="lead">總部跟我們請的、我們跟門市請的、門市實際匯進來的，三邊對在一起。</p>';
-    if(!st.inDone) return h+'<div class="note">入庫完成後，應付與應收會自動出現在這裡。</div><button data-go="in" style="width:100%">先去入庫</button>';
-    var pay=0, bill=0; P.forEach(function(p){ pay+=inQty(p)*p.cost; bill+=p.boxes*p.per*p.cost; });
-    var d=bill-pay;
-    h+='<div class="card"><h3>總部請款 對 實際入庫<span class="st '+(d===0?"ok":"bad")+'">'+(d===0?"相符":"有差異")+'</span></h3>'+
-       '<div class="row"><div>總部請款單金額</div><div class="num">'+money(bill)+'</div></div><div class="row"><div>依實際入庫計算</div><div class="num">'+money(pay)+'</div></div>'+
-       (d!==0?'<div class="row"><div class="n">差異</div><div class="num neg">'+money(d)+'</div></div><p class="hint">原因：'+diffText()+'。可以直接把這筆差異明細給總部對。</p>':'')+'</div>';
-    h+='<div class="card"><h3>門市請款 對 實際入帳</h3><table><tr><th>門市</th><th>應收</th><th>調整</th><th>已入帳</th><th>狀態</th></tr>';
-    S.forEach(function(s){
-      var due=storeDue(s.id), adj=storeAdj(s.id), need=due+adj, paid=st.paid[s.id], gap=need-paid;
-      h+='<tr><td>'+s.name+'</td><td class="num">'+due.toLocaleString("en-US")+'</td><td class="num">'+(adj?adj.toLocaleString("en-US"):"0")+'</td><td class="num">'+paid.toLocaleString("en-US")+'</td><td>'+
-         (gap===0?'<span class="st ok">已結清</span>':paid===0?'<button class="sm" data-act="pay" data-s="'+s.id+'">登錄入帳</button>':'<span class="st bad">差 '+gap.toLocaleString("en-US")+'</span>')+'</td></tr>';
     });
-    h+='</table><p class="hint">示範時按「登錄入帳」代表匯入一筆銀行入帳；文化店會刻意少匯，讓您看差異怎麼顯示。調整欄是瑕疵退款。</p></div>';
-    h+='<div class="btns"><button class="ghost" disabled>匯出門市請款單</button><button class="ghost" disabled>匯出對帳報表</button></div><p class="hint">匯出功能於正式系統提供（Excel／PDF）。</p>';
-    return h;
+    return h+'</div>'+(stepDone(2)?next("下一步：門市清點",3):'');
   }
-  function vLog(){
-    var h='<h2>歷程紀錄</h2><p class="lead">每一個動作、每一筆金額變動都留下時間和操作人，事後查得到。</p><div class="card"><div class="tl">';
-    st.logs.forEach(function(l){ h+='<div class="e"><div><span class="tm">今日 '+l.t+'</span><span class="who">'+l.who+'</span></div><div>'+l.text+'</div></div>'; });
-    return h+'</div></div>';
+  function v3(){
+    var i=st.store, r=st.rep[i], t=st.task[i];
+    var h='<div class="doc">'+head("門市到貨清點","已回報 "+repCount()+"／"+NS+" 家<br>待回報 "+(NS-repCount())+" 家")+'<div class="what">門市人員收到貨後用手機逐項填實收數量；有瑕疵填數量並拍照。取代現在在 LINE 群組回報的做法。</div>';
+    h+='<div class="bar" style="border-top:0"><label for="stsel">門市</label><select class="sel" id="stsel" data-sel="store">'+ST.map(function(s,k){ return '<option value="'+k+'"'+(k===i?" selected":"")+'>'+s.name+'　'+(st.rep[k]?"已回報":st.task[k]===4?"已送達，待清點":TS[st.task[k]])+'</option>'; }).join("")+'</select></div>';
+    if(t<4) return h+'<div class="empty">'+ST[i].name+' 的貨還沒送達（目前：'+(st.inDone?TS[t]:"尚未入庫")+'），送達後才能清點。</div></div>'+next("回到「配送」",2);
+    h+='<div class="scroll"><table><tr><th class="l">品項／應收</th><th>實收</th><th>瑕疵</th><th>差異</th></tr>';
+    IT.forEach(function(p,j){ var q=ORD[i][j]; if(!q) return;
+      var f=FEAT[i]||{got:{},bad:{}}, got=r?r.got[j]:(f.got[j]!=null?f.got[j]:q), bad=r?r.bad[j]:(f.bad[j]||0), d=got-q;
+      h+='<tr class="'+(d||bad?"diff":"")+'"><td class="l w">'+p.name+'<small>'+p.code+'　應收 '+q+' '+p.unit+'</small></td><td>'+(r?got:'<input class="q" type="number" inputmode="numeric" min="0" value="'+got+'" id="g'+j+'" aria-label="'+p.name+' 實收">')+'</td><td>'+(r?(bad||"－"):'<input class="q" type="number" inputmode="numeric" min="0" value="'+bad+'" id="b'+j+'" aria-label="'+p.name+' 瑕疵">')+'</td><td>'+(r?(d?'<span class="neg">'+(d>0?"多 ":"少 ")+Math.abs(d)+'</span>':'相符'):'')+'</td></tr>'; });
+    h+='</table></div>';
+    h+=r?'<div class="bar"><span class="stamp g">已回報</span><span class="sp"></span><span style="font-size:13px;color:var(--sub)">'+ST[i].name+' 門市人員</span></div>':'<div class="bar"><span>數量預設等於應收，只要改有出入的品項</span><span class="sp"></span><button class="btn" data-act="report">送出清點回報</button></div>';
+    return h+'</div>'+(stepDone(3)?next("下一步：多寡比對",4):'');
   }
-  function render(){
-    $("#nav").innerHTML=TABS.map(function(t){ return '<button data-go="'+t[0]+'" class="'+(st.tab===t[0]?"on":"")+'">'+t[1]+'<b>'+t[2]+'</b></button>'; }).join("");
-    $("#view").innerHTML=({in:vIn,out:vOut,store:vStore,acct:vAcct,log:vLog})[st.tab]();
+  function suggest(){
+    var out=[]; IT.forEach(function(p,j){ var over=[],less=[]; for(var i=0;i<NS;i++){ var r=st.rep[i]; if(!r||!ORD[i][j]) continue; var d=r.got[j]-ORD[i][j]; if(d>0) over.push([i,d]); if(d<0) less.push([i,-d]); }
+      over.forEach(function(o){ less.forEach(function(l){ out.push({key:j+"_"+o[0]+"_"+l[0],j:j,from:o[0],to:l[0],q:Math.min(o[1],l[1])}); }); }); });
+    return out;
   }
-  document.addEventListener("input",function(e){
-    var el=e.target; if(!el.dataset.in) return;
-    var n=Math.max(0,parseInt(el.value,10)||0); st.inb[el.dataset.in][el.dataset.k]=n;
-  });
-  document.addEventListener("change",function(e){ if(e.target.dataset.in) render(); });
+  function v4(){
+    var n=repCount(), h='<div class="doc">'+head("多寡比對","已回報 "+n+"／"+NS+" 家");
+    if(!n) return h+locked("還沒有門市回報。門市送出清點後，這裡會自動比對。",3)+'</div>';
+    h+='<div class="what">團購數量訂剛好，一家多通常就是另一家少。系統把每一家的實收跟訂購量對起來，直接告訴你誰多誰少、該怎麼調。</div>';
+    var rows=[], okN=0;
+    for(var i=0;i<NS;i++){ var r=st.rep[i]; if(!r) continue; var any=false; IT.forEach(function(p,j){ if(!ORD[i][j]) return; var d=r.got[j]-ORD[i][j]; if(d){ any=true; rows.push([i,j,d]); } }); if(!any) okN++; }
+    h+='<div class="kv"><div><div class="k">數量全部相符</div><div class="v">'+okN+' 家</div></div><div><div class="k">有多或少</div><div class="v '+(n-okN?"neg":"")+'">'+(n-okN)+' 家</div></div><div><div class="k">尚未回報</div><div class="v">'+(NS-n)+' 家</div></div></div>';
+    h+='<div class="sec">差異明細</div>';
+    if(!rows.length) h+='<div class="empty">目前回報的門市數量都相符。</div>';
+    else{ h+='<div class="scroll"><table><tr><th class="l">門市</th><th class="l">品項</th><th>訂購→實收</th><th>差異</th></tr>'; rows.forEach(function(x){ var p=IT[x[1]]; h+='<tr class="diff"><td class="l">'+ST[x[0]].name+'</td><td class="l w">'+p.name+'<small>'+p.code+'</small></td><td>'+ORD[x[0]][x[1]]+' → '+st.rep[x[0]].got[x[1]]+'</td><td><span class="'+(x[2]>0?"pos":"neg")+'">'+(x[2]>0?"多 ":"少 ")+Math.abs(x[2])+' '+p.unit+'</span></td></tr>'; }); h+='</table></div>'; }
+    var sg=suggest();
+    h+='<div class="sec">調撥建議</div>';
+    if(!sg.length) h+='<div class="empty">'+(rows.length?"目前的多與少對不起來（可能另一家還沒回報），先不建議調撥。":"沒有需要調撥的項目。")+'</div>';
+    sg.forEach(function(g){ var p=IT[g.j], dn=st.transfers[g.key];
+      h+='<div class="task"><div class="task-h"><div class="st"><b>'+ST[g.from].name+' → '+ST[g.to].name+'</b><small>'+p.name+' '+g.q+' '+p.unit+'　'+ST[g.from].name+'多 '+g.q+'、'+ST[g.to].name+'少 '+g.q+'</small></div>'+(dn?'<span class="stamp g">已調撥</span>':'<button class="btn sm" data-act="transfer" data-k="'+g.key+'">建立調撥單</button>')+'</div></div>'; });
+    return h+'</div>'+next("下一步：瑕疵處理",5);
+  }
+  function v5(){
+    var h='<div class="doc">'+head("瑕疵處理","待處理 "+st.defects.filter(function(d){return !d.done;}).length+" 件<br>已處理 "+st.defects.filter(function(d){return d.done;}).length+" 件")+'<div class="what">門市回報的瑕疵集中在這裡。選「補貨」就自動排進下一趟出貨；選「退款」就直接從那家門市的應收扣掉，對帳金額同步更新。</div>';
+    if(!st.defects.length) return h+'<div class="empty">目前沒有瑕疵回報。示範資料中，站前店有 1 包冷凍手工水餃外袋破損，請到「門市清點」選站前店送出回報。</div></div>'+next("前往「門市清點」",3);
+    st.defects.forEach(function(d,k){ var p=IT[d.j], amt=d.q*p.price;
+      h+='<div class="task"><div class="task-h"><div class="st"><span class="photo" role="img" aria-label="門市上傳的照片"></span><b>'+ST[d.i].name+'　'+p.name+'</b><small>瑕疵 '+d.q+' '+p.unit+'　外包裝破損　售價 '+money(p.price)+'／'+p.unit+'　單號 DF-'+ymd.slice(4)+'-'+("0"+(k+1)).slice(-2)+'</small></div>'+
+        (d.done?'<span class="stamp g">'+(d.done==="re"?"已排補貨":"已退款")+'</span>':'<button class="btn sm" data-act="defect" data-i="'+k+'" data-m="re">補貨</button><button class="btn sm red" data-act="defect" data-i="'+k+'" data-m="rf">退款 '+nf(amt)+'</button>')+'</div>'+
+        (d.done?'<div class="what" style="border-top:1px dashed var(--rule)">'+(d.done==="re"?"已建立補貨任務，隨下一趟"+RT[ST[d.i].route].name+"配送；應收金額不變。":ST[d.i].name+" 應收由 "+money(due(d.i))+" 調整為 "+money(need(d.i))+"，請款對帳已同步。")+'</div>':'')+'</div>'; });
+    return h+'</div>'+next("下一步：請款對帳",6);
+  }
+  function v6(){
+    var h='<div class="doc">'+head("請款對帳","帳務日 "+ymd);
+    if(!st.inDone) return h+locked("入庫完成後，應付與應收才會產生。",0)+'</div>';
+    var bt=billTotal(), it=inTotal();
+    h+='<div class="what">三邊對在一起：總部跟我們請的、我們跟門市請的、門市實際匯進來的。對不上的自動標紅，並寫出原因。</div>';
+    h+='<div class="sec"><span>一、總部請款單 對 實際入庫</span><span class="tag '+(bt===it?"t-ok":"t-bad")+'">'+(bt===it?"相符":"差 "+nf(bt-it))+'</span></div><div class="scroll"><table><tr><th class="l">品項／進價</th><th>請款</th><th>實際入庫</th><th>差異</th></tr>';
+    IT.forEach(function(p,j){ var a=BOX[j]*p.per, b=inQty(j); if(a===b&&!st.showAll) return;
+      h+='<tr class="'+(a!==b?"diff":"")+'"><td class="l w">'+p.name+'<small>'+p.code+'　進價 '+p.cost+'</small></td><td>'+nf(a*p.cost)+'<small>'+a+' '+p.unit+'</small></td><td>'+nf(b*p.cost)+'<small>'+b+' '+p.unit+'</small></td><td>'+(a!==b?'<span class="neg">'+nf((a-b)*p.cost)+'</span>':'0')+'</td></tr>'; });
+    h+='<tr class="tot"><td class="l">合計 '+NI+' 項</td><td>'+nf(bt)+'</td><td>'+nf(it)+'</td><td>'+nf(bt-it)+'</td></tr></table></div><div class="bar"><span>'+(st.showAll?"顯示全部品項":"只顯示有差異的品項，其餘相符")+'</span><span class="sp"></span><button class="btn sm line" data-act="showAll">'+(st.showAll?"只看差異":"展開全部 "+NI+" 項")+'</button></div>';
+    var tDue=0,tAdj=0,tPaid=0,bad=0;
+    var body='';
+    ST.forEach(function(s,i){ var d=due(i), a=st.adj[i]||0, nd=d+a, pd=st.paid[i]||0, gap=nd-pd; tDue+=d; tAdj+=a; tPaid+=pd;
+      var stt=!st.bank?'<span class="tag t-wait">待入帳</span>':gap===0?'<span class="tag t-ok">已結清</span>':pd===0?'<span class="tag t-bad">未入帳</span>':'<span class="tag t-bad">短收 '+nf(gap)+'</span>';
+      if(st.bank&&gap) bad++; if(st.only&&st.bank&&!gap) return;
+      body+='<tr class="'+(st.bank&&gap?"diff":"")+'"><td class="l"><button class="more" data-act="bill" data-i="'+i+'">'+s.name+'</button></td><td>'+nf(nd)+(a?'<small>應收 '+nf(d)+'　退款 '+nf(a)+'</small>':'')+'</td><td>'+(st.bank?nf(pd):"－")+'</td><td>'+stt+'</td></tr>';
+      if(st.billOpen===i){ body+='<tr><td colspan="4" style="padding:0"><div class="pick scroll"><table><tr><th class="l">'+s.name+' 請款明細</th><th>數量</th><th>小計</th></tr>'; IT.forEach(function(p,j){ var q=ORD[i][j]; if(q) body+='<tr><td class="l w">'+p.name+'<small>售價 '+p.price+'／'+p.unit+'</small></td><td>'+q+' '+p.unit+'</td><td>'+nf(q*p.price)+'</td></tr>'; }); if(a) body+='<tr><td class="l">瑕疵退款</td><td></td><td><span class="neg">'+nf(a)+'</span></td></tr>'; body+='<tr class="tot"><td class="l">應請款</td><td></td><td>'+nf(nd)+'</td></tr></table></div></td></tr>'; }
+    });
+    h+='<div class="sec"><span>二、門市請款 對 銀行入帳（點門市看明細）</span><span>'+(st.bank?'<span class="tag '+(bad?"t-bad":"t-ok")+'">'+(bad?bad+" 家異常":"全部結清")+'</span>':'')+'</span></div><div class="scroll"><table class="tight"><tr><th class="l">門市</th><th>應請款</th><th>已入帳</th><th>狀態</th></tr>'+body+
+      '<tr class="tot"><td class="l">合計 '+NS+' 家</td><td>'+nf(tDue+tAdj)+'</td><td>'+(st.bank?nf(tPaid):"－")+'</td><td>'+(st.bank?"差 "+nf(tDue+tAdj-tPaid):"")+'</td></tr></table></div>';
+    h+='<div class="bar">'+(st.bank?'<button class="btn sm line" data-act="only">'+(st.only?"顯示全部門市":"只看異常")+'</button>':'<button class="btn" data-act="bank">匯入今日銀行入帳明細</button>')+'<span class="sp"></span><button class="btn sm line" disabled>匯出請款單</button><button class="btn sm line" disabled>匯出對帳表</button></div>';
+    if(st.bank) h+='<div class="what" style="border-top:1px solid var(--rule2)">文化店匯款比應請款少 300 元、新生店今天沒有入帳，兩家留在異常清單，結清前都看得到。匯出功能在正式系統提供 Excel 與 PDF。</div>';
+    return h+'</div>'+next("最後：看歷程",7);
+  }
+  function v7(){
+    var cats=["全部","帳務","入庫","出貨","配送","貨況"];
+    var h='<div class="doc">'+head("歷程","共 "+st.logs.length+" 筆")+'<div class="what">什麼時候到貨、誰領了任務、哪一家回報了什麼、哪一筆錢為什麼變動，全部留下時間和操作人，事後查得到、改不掉。</div><div class="bar" style="border-top:0">'+cats.map(function(c){ return '<button class="btn sm '+(st.logF===c?"":"line")+'" data-act="logF" data-c="'+c+'">'+c+'</button>'; }).join("")+'</div><div class="scroll"><table class="log"><tr><th class="l">時間</th><th class="l">類別</th><th class="l">操作人</th><th class="l">內容</th></tr>';
+    st.logs.forEach(function(l){ if(st.logF!=="全部"&&l.cat!==st.logF) return; h+='<tr><td class="l t">'+l.t+'</td><td class="l t">'+l.cat+'</td><td class="l t">'+l.who+'</td><td class="l">'+l.text+'</td></tr>'; });
+    return h+'</table></div></div>';
+  }
+  function render(keep){
+    $("#flow").innerHTML=STEPS.map(function(n,k){ var dn=stepDone(k); return '<button data-go="'+k+'" class="'+(st.step===k?"on":"")+(dn?" done":"")+'"'+(st.step===k?' aria-current="step"':'')+'><span class="no">'+(k<7?(dn?"完成 ":"")+"第 "+(k+1)+" 步":"隨時可查")+'</span><span class="nm">'+n+'</span></button>'; }).join("");
+    $("#view").innerHTML=[v0,v1,v2,v3,v4,v5,v6,v7][st.step]();
+    $("#role").textContent="目前畫面："+ROLE[st.step];
+    if(!keep){ var on=$("#flow .on"); if(on&&on.scrollIntoView) on.scrollIntoView({block:"nearest",inline:"center"}); }
+  }
+  function setTask(i,to){ var s=ST[i], id="CH-"+ymd.slice(4)+"-"+s.code;
+    st.task[i]=to;
+    if(to===1) log("出貨",ROLE[1],s.name+" 任務 "+id+" 已領取");
+    if(to===2) log("出貨",ROLE[1],s.name+" 備貨完成，"+boxes(i));
+    if(to===3) log("配送",RT[s.route].driver,s.name+" 出車配送");
+    if(to===4){ log("配送",RT[s.route].driver,s.name+" 已送達"); if(!FEAT[i]) doReport(i,null); }
+  }
+  function doReport(i,vals){
+    var r={got:{},bad:{}}, notes=[];
+    IT.forEach(function(p,j){ var q=ORD[i][j]; if(!q) return; r.got[j]=vals?vals.got[j]:q; r.bad[j]=vals?vals.bad[j]:0;
+      var d=r.got[j]-q; if(d) notes.push(p.name+(d>0?" 多 ":" 少 ")+Math.abs(d)+" "+p.unit);
+      if(r.bad[j]>0){ st.defects.push({i:i,j:j,q:r.bad[j],done:""}); notes.push(p.name+" 瑕疵 "+r.bad[j]+" "+p.unit); } });
+    st.rep[i]=r; log("貨況","門市 "+ST[i].name,"到貨清點回報："+(notes.length?notes.join("、"):"數量全部相符"));
+  }
+  document.addEventListener("change",function(e){ var d=e.target.dataset;
+    if(d.in!=null){ st.inb[+d.in][d.k]=Math.max(0,parseInt(e.target.value,10)||0); render(true); }
+    if(d.sel==="store"){ st.store=+e.target.value; render(true); } });
   document.addEventListener("click",function(e){
-    var el=e.target.closest("[data-go],[data-act],[data-sub],[data-store]"); if(!el) return;
-    var d=el.dataset;
-    if(d.go){ st.tab=d.go; window.scrollTo(0,0); }
-    else if(d.sub){ st.sub=d.sub; }
-    else if(d.store){ st.store=d.store; }
-    else if(d.act==="reset"){ e.preventDefault(); init(); window.scrollTo(0,0); }
-    else if(d.act==="inDone"){
-      st.inDone=true; var pay=0; P.forEach(function(p){ pay+=inQty(p)*p.cost; var x=inQty(p)-p.boxes*p.per; if(x!==0) log("倉儲 小林",p.name+" 入庫差異："+(x>0?"多 ":"少 ")+Math.abs(x)+" "+p.unit); });
-      log("倉儲 小林","完成入庫清點，4 個品項");
-      log("系統","自動產生應付總部 "+money(pay));
-      S.forEach(function(s){ log("系統","自動產生應收 "+s.name+" "+money(storeDue(s.id))+"，並建立出貨任務"); });
+    var el=e.target.closest("[data-go],[data-act]"); if(!el) return; var d=el.dataset, keep=true, k;
+    if(d.go!=null){ st.step=+d.go; keep=false; window.scrollTo(0,0); }
+    else switch(d.act){
+      case "reset": init(); keep=false; window.scrollTo(0,0); break;
+      case "inDone": st.inDone=true;
+        IT.forEach(function(p,j){ var x=inQty(j)-BOX[j]*p.per; if(x) log("入庫",ROLE[0],p.name+" 入庫差異："+(x>0?"多 ":"少 ")+Math.abs(x)+" "+p.unit); });
+        log("入庫",ROLE[0],"入庫單 RK-"+ymd+"-01 點收完成，"+NI+" 項");
+        log("帳務","系統","產生應付總部 "+money(inTotal())+"（依實到數量）");
+        log("帳務","系統","產生應收門市 "+NS+" 家，合計 "+money(sum(ST.map(function(s,i){return due(i);}))));
+        log("出貨","系統","建立出貨任務 "+NS+" 張"); break;
+      case "open": st.open[d.i]=!st.open[d.i]; break;
+      case "take": setTask(+d.i,1); break;
+      case "ready": setTask(+d.i,2); break;
+      case "takeAll": ST.forEach(function(s,i){ if(s.route===+d.r&&st.task[i]===0) setTask(i,1); }); break;
+      case "readyAll": ST.forEach(function(s,i){ if(s.route===+d.r&&st.task[i]===1) setTask(i,2); }); break;
+      case "depart": ST.forEach(function(s,i){ if(s.route===+d.r&&st.task[i]===2) setTask(i,3); }); break;
+      case "arrive": setTask(+d.i,4); break;
+      case "arriveAll": ST.forEach(function(s,i){ if(s.route===+d.r&&st.task[i]===3) setTask(i,4); }); break;
+      case "report": var v={got:{},bad:{}}; IT.forEach(function(p,j){ if(!ORD[st.store][j]) return; v.got[j]=Math.max(0,parseInt($("#g"+j).value,10)||0); v.bad[j]=Math.max(0,parseInt($("#b"+j).value,10)||0); }); doReport(st.store,v); break;
+      case "transfer": st.transfers[d.k]=true; k=d.k.split("_"); log("貨況",ROLE[4],"建立調撥單："+ST[+k[1]].name+" → "+ST[+k[2]].name+"，"+IT[+k[0]].name); break;
+      case "defect": var df=st.defects[+d.i], p=IT[df.j]; df.done=d.m;
+        if(d.m==="re") log("貨況",ROLE[5],ST[df.i].name+" "+p.name+" 瑕疵 "+df.q+" "+p.unit+"：補貨，已建立補貨任務");
+        else{ st.adj[df.i]=(st.adj[df.i]||0)-df.q*p.price; log("帳務",ROLE[5],ST[df.i].name+" "+p.name+" 瑕疵 "+df.q+" "+p.unit+"：退款，應收調整 "+money(-df.q*p.price)+"，調整後 "+money(need(df.i))); } break;
+      case "showAll": st.showAll=!st.showAll; break;
+      case "bill": st.billOpen=st.billOpen===+d.i?-1:+d.i; break;
+      case "only": st.only=!st.only; break;
+      case "bank": st.bank=true; var ok=0;
+        ST.forEach(function(s,i){ var n=need(i); st.paid[i]=i===1?n-300:i===NS-1?0:n; if(st.paid[i]===n) ok++; });
+        log("帳務",ROLE[6],"匯入銀行入帳明細 "+(NS-1)+" 筆，"+ok+" 家與應請款相符，自動結清");
+        log("帳務","系統","文化店 入帳 "+money(st.paid[1])+"，短收 NT$ 300，列入異常");
+        log("帳務","系統","新生店 今日無入帳，列入異常"); break;
+      case "logF": st.logF=d.c; break;
     }
-    else if(d.act==="task"){
-      var t=st.task[d.s]; st.task[d.s]=t+1; var nm=sOf(d.s).name;
-      log(t<2?"倉儲 小林":"司機 阿德",[nm+" 出貨任務已領取",nm+" 備貨完成",nm+" 出車配送",nm+" 已送達"][t]);
-    }
-    else if(d.act==="report"){
-      var sid=st.store, r={got:{},bad:{}}, nm2=sOf(sid).name, notes=[];
-      P.forEach(function(p){
-        r.got[p.id]=Math.max(0,parseInt($("#g_"+p.id).value,10)||0); r.bad[p.id]=Math.max(0,parseInt($("#b_"+p.id).value,10)||0);
-        var x=r.got[p.id]-ORD[sid][p.id]; if(x!==0) notes.push(p.name+(x>0?" 多 ":" 少 ")+Math.abs(x));
-        if(r.bad[p.id]>0){ st.defects.push({store:sid,p:p.id,q:r.bad[p.id],done:""}); notes.push(p.name+" 瑕疵 "+r.bad[p.id]); }
-      });
-      st.rep[sid]=r; log("門市 "+nm2,"完成到貨清點回報"+(notes.length?"："+notes.join("、"):"，數量全部相符"));
-    }
-    else if(d.act==="transfer"){
-      st.transfers.push(d.k); var p2=pOf(d.p);
-      log("總部 後台","建立調撥："+sOf(d.f).name+" 補給 "+sOf(d.t).name+" "+p2.name+" "+d.q+" "+p2.unit);
-    }
-    else if(d.act==="defect"){
-      var df=st.defects[+d.i], p3=pOf(df.p); df.done=d.m;
-      if(d.m==="re"){ log("總部 後台",sOf(df.store).name+" "+p3.name+" 瑕疵 "+df.q+" "+p3.unit+"：改補貨，已建立補貨任務"); }
-      else{ var a=-df.q*p3.price; st.extra.push({store:df.store,amt:a}); log("總部 後台",sOf(df.store).name+" "+p3.name+" 瑕疵 "+df.q+" "+p3.unit+"：退款，應收調整 "+money(a)); }
-    }
-    else if(d.act==="pay"){
-      var need=storeDue(d.s)+storeAdj(d.s), amt=d.s==="b"?need-300:need; st.paid[d.s]=amt;
-      log("會計 小芳",sOf(d.s).name+" 入帳 "+money(amt)+(amt<need?"，與應收差 "+money(need-amt)+"，列入差異清單":"，與應收相符，已結清"));
-    }
-    render();
+    render(keep);
   });
+  $("#today").textContent=now.getFullYear()+"/"+(now.getMonth()+1)+"/"+now.getDate()+"（"+"日一二三四五六".charAt(now.getDay())+"）";
   init(); render();
 })();
 </script>
